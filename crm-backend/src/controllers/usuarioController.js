@@ -18,6 +18,37 @@ const crearUsuario = async (req, res) => {
     }
 
     const emailNormalizado = email.trim().toLowerCase();
+    
+
+if (!formatoEmail.test(emailNormalizado)) {
+  return res.status(400).json({
+    ok: false,
+    mensaje: 'Ingresa un correo electrónico válido. Ejemplo: usuario@gmail.com'
+  });
+}
+
+
+    // Validar formato del correo electrónico
+    const formatoEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    if (!formatoEmail.test(emailNormalizado)) {
+      return res.status(400).json({
+        ok: false,
+        mensaje: 'Ingresa un correo electrónico válido. Ejemplo: usuario@gmail.com'
+      });
+    }
+
+    // Validar seguridad de la contraseña
+    const formatoPassword =
+      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9\s]).{8,}$/;
+
+    if (!formatoPassword.test(password)) {
+      return res.status(400).json({
+        ok: false,
+        mensaje: 'La contraseña debe tener mínimo 8 caracteres, una mayúscula, una minúscula, un número y un símbolo especial'
+      });
+    }
+
 
 console.log('--- DIAGNÓSTICO DE REGISTRO ---');
 console.log('Base de datos:', require('mongoose').connection.name);
@@ -137,10 +168,20 @@ const actualizarUsuario = async (req, res) => {
 
       const emailNormalizado = email.trim().toLowerCase();
 
-      const emailExistente = await Usuario.findOne({
-        email: emailNormalizado,
-        _id: { $ne: id }
-      });
+// Validar formato del correo electrónico
+const formatoEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+if (!formatoEmail.test(emailNormalizado)) {
+  return res.status(400).json({
+    ok: false,
+    mensaje: 'Ingresa un correo electrónico válido. Ejemplo: usuario@gmail.com'
+  });
+}
+
+const emailExistente = await Usuario.findOne({
+  email: emailNormalizado,
+  _id: { $ne: id }
+});
 
       if (emailExistente) {
         return res.status(409).json({
@@ -153,8 +194,18 @@ const actualizarUsuario = async (req, res) => {
     }
 
     if (password !== undefined && password.trim()) {
-      datosActualizar.password = await bcrypt.hash(password, 10);
-    }
+  const formatoPassword =
+    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9\s]).{8,}$/;
+
+  if (!formatoPassword.test(password)) {
+    return res.status(400).json({
+      ok: false,
+      mensaje: 'La contraseña debe tener mínimo 8 caracteres, una mayúscula, una minúscula, un número y un símbolo especial'
+    });
+  }
+
+  datosActualizar.password = await bcrypt.hash(password, 10);
+}
 
         if (activo !== undefined) {
       if (req.usuario.rol !== 'admin') {
