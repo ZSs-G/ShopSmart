@@ -427,6 +427,14 @@
         <strong>
           Subtotal: ${{ item.producto.precio * item.cantidad | number:'1.2-2' }}
         </strong>
+
+          <button
+  type="button"
+  class="btn-delete"
+  (click)="quitarDelCarrito(item.producto._id)">
+  Quitar del carrito
+</button>
+
       </div>
     </div>
 
