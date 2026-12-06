@@ -1,1 +1,8 @@
-/* You can add global styles to this file, and also import other style files */
+/* Estilo navideño inicial ShopSmart */
+
+:root {
+    --navidad-rojo: #9e1b24;
+    --navidad-verde: #1b5e37;
+    --navidad-dorado: #d4af37;
+    --navidad-nieve: #f8fafc;
+}
