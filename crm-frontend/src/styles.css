@@ -1,8 +1,8 @@
-/* Estilo navideño inicial ShopSmart */
+.fondo-navidad-shopsmart {
+    min-height: 100vh;
+    background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.22), transparent 35%), linear-gradient(135deg, var(--navidad-verde) 0%, #123d24 55%, var(--navidad-rojo) 130%);
+    color: var(--navidad-nieve);
+}
 
-:root {
-    --navidad-rojo: #9e1b24;
-    --navidad-verde: #1b5e37;
-    --navidad-dorado: #d4af37;
-    --navidad-nieve: #f8fafc;
+
 }
