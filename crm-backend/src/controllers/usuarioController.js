@@ -6,6 +6,7 @@ const bcrypt = require('bcryptjs');
 
 // Crear nuevo usuario
 
+
 const crearUsuario = async (req, res) => {
   try {
     const { nombre, email, password } = req.body;
@@ -17,16 +18,8 @@ const crearUsuario = async (req, res) => {
       });
     }
 
+    // Normalizar correo electrónico
     const emailNormalizado = email.trim().toLowerCase();
-    
-
-if (!formatoEmail.test(emailNormalizado)) {
-  return res.status(400).json({
-    ok: false,
-    mensaje: 'Ingresa un correo electrónico válido. Ejemplo: usuario@gmail.com'
-  });
-}
-
 
     // Validar formato del correo electrónico
     const formatoEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -49,18 +42,19 @@ if (!formatoEmail.test(emailNormalizado)) {
       });
     }
 
+    // Diagnóstico de registro
+    console.log('--- DIAGNÓSTICO DE REGISTRO ---');
+    console.log('Base de datos:', require('mongoose').connection.name);
+    console.log('Buscando correo:', emailNormalizado);
 
-console.log('--- DIAGNÓSTICO DE REGISTRO ---');
-console.log('Base de datos:', require('mongoose').connection.name);
-console.log('Buscando correo:', emailNormalizado);
+    const usuarioExistente = await Usuario.findOne({
+      email: emailNormalizado
+    });
 
-const usuarioExistente = await Usuario.findOne({
-  email: emailNormalizado
-});
+    console.log('¿Usuario encontrado?:', !!usuarioExistente);
+    console.log('-------------------------------');
 
-console.log('¿Usuario encontrado?:', !!usuarioExistente);
-console.log('-------------------------------');
-
+    // Comprobar si el correo ya existe
     if (usuarioExistente) {
       return res.status(409).json({
         ok: false,
@@ -68,8 +62,10 @@ console.log('-------------------------------');
       });
     }
 
+    // Cifrar contraseña
     const passwordHash = await bcrypt.hash(password, 10);
 
+    // Crear usuario
     const nuevoUsuario = await Usuario.create({
       nombre: nombre.trim(),
       email: emailNormalizado,
@@ -97,6 +93,7 @@ console.log('-------------------------------');
     });
   }
 };
+
 
 
 // Obtener todos los usuarios
