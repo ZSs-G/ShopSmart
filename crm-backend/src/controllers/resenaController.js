@@ -1,7 +1,9 @@
 
 const Resena = require('../models/Resena');
 const Pedido = require('../models/Pedido');
+const Pago = require('../models/Pago');
 const mongoose = require('mongoose');
+
 
 // Consultar reseñas
 const obtenerResenas = async (req, res) => {
@@ -52,17 +54,31 @@ const crearResena = async (req, res) => {
     }
 
     const compra = await Pedido.findOne({
-      usuario,
-      'productos.producto': producto,
-      estado: { $ne: 'cancelado' }
-    });
+  usuario,
+  'productos.producto': producto,
+  estado: 'completado'
+});
 
-    if (!compra) {
-      return res.status(403).json({
-        ok: false,
-        mensaje: 'Solo puedes reseñar productos que hayas comprado'
-      });
-    }
+if (!compra) {
+  return res.status(403).json({
+    ok: false,
+    mensaje: 'Solo puedes reseñar productos que hayas comprado'
+  });
+}
+
+const pagoAprobado = await Pago.findOne({
+  pedido: compra._id,
+  usuario,
+  estado: 'aprobado'
+});
+
+if (!pagoAprobado) {
+  return res.status(403).json({
+    ok: false,
+    mensaje: 'Necesitas tener un pago aprobado para reseñar este producto'
+  });
+}
+
 
     const existente = await Resena.findOne({ producto, usuario });
 
