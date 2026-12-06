@@ -1,0 +1,48 @@
+const jwt = require('jsonwebtoken');
+
+const verificarToken = (req, res, next) => {
+
+  try {
+
+    // 1️⃣ Leer header Authorization
+    const authHeader = req.headers['authorization'];
+
+    if (!authHeader) {
+      return res.status(401).json({
+        ok: false,
+        mensaje: 'Token requerido...'
+      });
+    }
+
+    // 2️⃣ Formato: Bearer TOKEN
+    const token = authHeader.split(' ')[1];
+
+    if (!token) {
+      return res.status(401).json({
+        ok: false,
+        mensaje: 'Token inválido...'
+      });
+    }
+
+    // 3️⃣ Verificar token
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+    // 4️⃣ Guardar usuario en request
+    req.usuario = decoded;
+
+    // 5️⃣ Continuar
+    next();
+
+  } catch (error) {
+
+    return res.status(401).json({
+      ok: false,
+      mensaje: 'Token no válido'
+    });
+  }
+};
+
+//module.exports = verificarToken; ESTA ES UNA FUNCION Y ESTA CAUSANDO UN ERROR...OJO
+module.exports = {
+  verificarToken
+};

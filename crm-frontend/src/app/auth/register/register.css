@@ -1,0 +1,128 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.register-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  background: #f4f6fb;
+  box-sizing: border-box;
+}
+
+.register-card {
+  width: 100%;
+  max-width: 450px;
+  padding: 35px 40px;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(38, 62, 112, 0.10);
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.register-icon {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eaf0ff;
+  color: #3559a5;
+  border-radius: 18px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.register-card h1 {
+  margin: 0 0 10px;
+  color: #263e70;
+  font-size: 28px;
+}
+
+.register-subtitle {
+  margin: 0 0 25px;
+  color: #7b8497;
+  font-size: 14px;
+}
+
+.register-form {
+  text-align: left;
+}
+
+.form-group {
+  margin-bottom: 17px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 7px;
+  color: #34415c;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #dce2ed;
+  border-radius: 9px;
+  outline: none;
+  background: #fbfcff;
+  color: #263e70;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.form-group input:focus {
+  border-color: #3559a5;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(53, 89, 165, 0.10);
+}
+
+.btn-register {
+  width: 100%;
+  padding: 14px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 9px;
+  background: #3559a5;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-register:hover {
+  background: #263e70;
+  transform: translateY(-1px);
+}
+
+.register-footer {
+  margin: 25px 0 0;
+  color: #7b8497;
+  font-size: 13px;
+}
+
+.register-footer a {
+  color: #3559a5;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.register-footer a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .register-card {
+    padding: 30px 24px;
+  }
+}

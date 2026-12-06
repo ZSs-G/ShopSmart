@@ -1,0 +1,16 @@
+# Dependencias
+node_modules/
+
+# Variables y secretos
+.env
+
+# Archivos del editor
+.vs/
+
+# Logs
+*.log
+
+# Copias antiguas y respaldos
+index - copia.js
+gitignore/
+src/controllers/*copia*.js

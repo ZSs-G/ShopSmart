@@ -1,0 +1,74 @@
+<div class="register-container">
+  <div class="register-card">
+
+    <div class="register-icon">SS</div>
+
+    <h1>Crear cuenta</h1>
+    <p class="register-subtitle">
+      Únete a ShopSmart y comienza a comprar.
+    </p>
+
+    <form class="register-form" (ngSubmit)="registrar()">
+
+      <div class="form-group">
+        <label for="nombre">Nombre completo</label>
+        <input
+          id="nombre"
+          type="text"
+          name="nombre"
+          [(ngModel)]="form.nombre"
+          placeholder="Ingresa tu nombre"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Correo electrónico</label>
+        <input
+          id="email"
+          type="email"
+          name="email"
+          [(ngModel)]="form.email"
+          placeholder="ejemplo@correo.com"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Contraseña</label>
+        <input
+          id="password"
+          type="password"
+          name="password"
+          [(ngModel)]="form.password"
+          placeholder="Mínimo 8 caracteres"
+          minlength="8"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="confirmarPassword">Confirmar contraseña</label>
+        <input
+          id="confirmarPassword"
+          type="password"
+          name="confirmarPassword"
+          [(ngModel)]="form.confirmarPassword"
+          placeholder="Repite tu contraseña"
+          required
+        />
+      </div>
+
+      <button class="btn-register" type="submit">
+        Crear mi cuenta
+      </button>
+
+    </form>
+
+    <p class="register-footer">
+      ¿Ya tienes una cuenta?
+      <a routerLink="/login">Inicia sesión</a>
+    </p>
+
+  </div>
+</div>
