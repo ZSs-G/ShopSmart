@@ -31,9 +31,19 @@ conectarDB();
 app.use(cors());
 app.use(express.json());
 
-// 8. Ruta básica de prueba
+// 8. Rutas de prueba y estado del servidor
 app.get('/', (req, res) => {
-  res.send('Servidor Express funcionando 🚀');
+  res.send('ShopSmart API funcionando 🚀');
+});
+
+app.get('/health', (req, res) => {
+  res.status(200).json({
+    ok: true,
+    mensaje: 'ShopSmart API está funcionando',
+    baseDatos: require('mongoose').connection.readyState === 1
+      ? 'conectada'
+      : 'desconectada'
+  });
 });
 
 // 9. Registrar rutas de la API
