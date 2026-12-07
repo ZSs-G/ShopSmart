@@ -554,11 +554,13 @@ finalizarCompra(): void {
 }
 
   cerrarSesion(): void {
-    localStorage.removeItem('token');
-    localStorage.removeItem('refreshToken');
-    localStorage.removeItem('usuario');
-    this.router.navigate(['/login']);
-  }
+  localStorage.removeItem('token');
+  localStorage.removeItem('refreshToken');
+  localStorage.removeItem('usuario');
+  localStorage.removeItem('carrito');
+
+  this.router.navigate(['/catalogo']);
+}
 
     // =========================
   // RESEÑAS
