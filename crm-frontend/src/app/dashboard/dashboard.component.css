@@ -1,1 +1,177 @@
-/* Los estilos del dashboard viven en src/styles.css */
+
+/* ===== CATÁLOGO SHOPSMART ===== */
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 22px;
+  margin-top: 25px;
+}
+
+.product-card {
+  background: #fff;
+  border: 1px solid #e5eaf3;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.04);
+}
+
+.product-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  background: #f2f5fb;
+}
+
+.product-info {
+  padding: 20px;
+}
+
+.product-info h3 {
+  color: #263e70;
+  margin: 10px 0;
+}
+
+.product-info p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.product-info h2 {
+  color: #3559a5;
+}
+
+.product-category {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #eaf0fc;
+  color: #3559a5;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.cart-notice {
+  color: #7b8799;
+  font-size: 13px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.orders-section {
+  margin-top: 30px;
+  padding: 25px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.orders-section h2 {
+  margin-bottom: 10px;
+}
+
+.orders-section table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.orders-section th,
+.orders-section td {
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+/* RESEÑAS */
+.reviews-container {
+  margin-top: 25px;
+}
+
+.review-card {
+  background: #ffffff;
+  border: 1px solid #dce6f1;
+  border-radius: 12px;
+  padding: 18px;
+  margin: 15px 0;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+}
+
+.review-card h4 {
+  color: #2563a6;
+  margin-bottom: 10px;
+}
+
+.review-comment {
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+.review-card small {
+  color: #64748b;
+  display: inline-block;
+  margin-top: 5px;
+}
+
+
+/* FILTRO POR CATEGORÍA */
+.category-filter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.category-filter label {
+  font-weight: 600;
+}
+
+.category-filter select {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  min-width: 200px;
+}
+
+/* RESEÑAS DENTRO DEL PRODUCTO */
+.product-reviews {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #e5e5e5;
+}
+
+.product-reviews .reviews-container {
+  margin-top: 15px;
+}
+
+.product-reviews .review-card {
+  margin: 12px 0;
+  padding: 12px;
+  border-radius: 8px;
+  background: #f7f7f7;
+}
+
+.product-reviews textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  margin: 10px 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  resize: vertical;
+}
+
+.product-reviews .form-card {
+  margin-top: 15px;
+}
