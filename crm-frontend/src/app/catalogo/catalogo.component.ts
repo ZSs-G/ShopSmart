@@ -19,6 +19,8 @@ export class CatalogoComponent implements OnInit {
   resenas: any[] = [];
 
   categoriaFiltro = '';
+  busqueda = '';
+  esqueletos = [1, 2, 3, 4, 5, 6];
   productoResenaExpandido: string | null = null;
 
   cargando = true;
@@ -73,14 +75,43 @@ export class CatalogoComponent implements OnInit {
   }
 
   get productosFiltrados(): any[] {
-    if (!this.categoriaFiltro) {
-      return this.productos;
-    }
+  const texto = this.normalizar(this.busqueda);
 
-    return this.productos.filter(
-      producto => producto.categoria === this.categoriaFiltro
-    );
-  }
+  return this.productos.filter(producto => {
+    const coincideCategoria =
+      !this.categoriaFiltro || producto.categoria === this.categoriaFiltro;
+
+    const coincideTexto =
+      !texto ||
+      this.normalizar(producto.nombre).includes(texto) ||
+      this.normalizar(producto.descripcion).includes(texto);
+
+    return coincideCategoria && coincideTexto;
+  });
+}
+
+limpiarFiltros(): void {
+  this.busqueda = '';
+  this.categoriaFiltro = '';
+}
+
+estadoStock(stock: number): 'agotado' | 'poco' | 'ok' {
+  if (stock <= 0) return 'agotado';
+  if (stock <= 5) return 'poco';
+  return 'ok';
+}
+
+imagenRota(event: Event): void {
+  (event.target as HTMLImageElement).style.display = 'none';
+}
+
+private normalizar(valor: string): string {
+  return (valor || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim();
+}
 
   toggleResenas(productoId: string): void {
     this.productoResenaExpandido =
