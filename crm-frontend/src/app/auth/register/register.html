@@ -8,6 +8,10 @@
       Únete a ShopSmart y comienza a comprar.
     </p>
 
+    @if (errorMsg()) {
+      <p class="error" role="alert">{{ errorMsg() }}</p>
+    }
+
     <form class="register-form" (ngSubmit)="registrar()">
 
       <div class="form-group">
@@ -18,6 +22,7 @@
           name="nombre"
           [(ngModel)]="form.nombre"
           placeholder="Ingresa tu nombre"
+          autocomplete="name"
           required
         />
       </div>
@@ -30,37 +35,58 @@
           name="email"
           [(ngModel)]="form.email"
           placeholder="ejemplo@correo.com"
+          autocomplete="email"
           required
         />
       </div>
 
       <div class="form-group">
         <label for="password">Contraseña</label>
-        <input
-          id="password"
-          type="password"
-          name="password"
-          [(ngModel)]="form.password"
-          placeholder="Mínimo 8 caracteres"
-          minlength="8"
-          required
-        />
+        <div class="password-field">
+          <input
+            id="password"
+            [type]="mostrarPassword() ? 'text' : 'password'"
+            name="password"
+            [(ngModel)]="form.password"
+            placeholder="Crea una contraseña segura"
+            autocomplete="new-password"
+            required
+          />
+          <button
+            type="button"
+            class="toggle-password"
+            (click)="mostrarPassword.set(!mostrarPassword())">
+            {{ mostrarPassword() ? 'Ocultar' : 'Mostrar' }}
+          </button>
+        </div>
+
+        <ul class="requisitos">
+          @for (r of requisitos; track r.texto) {
+            <li [class.ok]="r.ok">{{ r.ok ? '✓' : '○' }} {{ r.texto }}</li>
+          }
+        </ul>
       </div>
 
       <div class="form-group">
         <label for="confirmarPassword">Confirmar contraseña</label>
         <input
           id="confirmarPassword"
-          type="password"
+          [type]="mostrarPassword() ? 'text' : 'password'"
           name="confirmarPassword"
           [(ngModel)]="form.confirmarPassword"
           placeholder="Repite tu contraseña"
+          autocomplete="new-password"
           required
         />
+        @if (form.confirmarPassword) {
+          <small class="match" [class.ok]="coinciden">
+            {{ coinciden ? '✓ Las contraseñas coinciden' : '✗ No coinciden todavía' }}
+          </small>
+        }
       </div>
 
-      <button class="btn-register" type="submit">
-        Crear mi cuenta
+      <button class="btn-register" type="submit" [disabled]="cargando()">
+        {{ cargando() ? 'Creando cuenta...' : 'Crear mi cuenta' }}
       </button>
 
     </form>

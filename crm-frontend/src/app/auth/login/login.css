@@ -136,3 +136,47 @@
 .login-footer a:hover {
   text-decoration: underline;
 }
+
+/* ===== CAMPO DE CONTRASEÑA ===== */
+.password-field {
+  position: relative;
+}
+.password-field input {
+  padding-right: 84px;
+}
+.toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #3559a5;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.toggle-password:hover {
+  background: #eaf0fc;
+}
+
+/* ===== MENSAJES ===== */
+.exito {
+  margin: 0 0 18px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: #f0fdf4;
+  color: #15803d;
+  font-size: 14px;
+  text-align: left;
+}
+.error {
+  text-align: left;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
